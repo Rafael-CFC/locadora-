@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#F7F3EC">
 <title>Painel · Loca Fácil</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Loca Fácil">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Montserrat:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -14,6 +20,17 @@
 </head>
 <body>
 <div class="p-app" data-app>
+
+  <!-- Avisos do app: sem internet e convite para instalar na tela inicial -->
+  <p class="p-faixa p-faixa--offline" data-offline hidden role="status">Sem internet. Para entrar e publicar, conecte o celular.</p>
+  <div class="p-faixa p-faixa--instalar" data-instalar hidden>
+    <img src="icones/icone-192.png" alt="" width="40" height="40">
+    <p data-instalar-texto>Instale o app <strong>Loca Fácil</strong> para abrir o painel direto da tela inicial.</p>
+    <div class="p-faixa__acoes">
+      <button type="button" class="p-btn p-btn--primario" data-instalar-ok>Instalar</button>
+      <button type="button" class="p-btn p-btn--leve" data-instalar-fechar>Agora não</button>
+    </div>
+  </div>
 
   <!-- Tela de login -->
   <section class="p-login" data-tela="login">
