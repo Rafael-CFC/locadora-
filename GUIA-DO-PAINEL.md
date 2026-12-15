@@ -7,6 +7,15 @@ Pelo painel você atualiza o site sozinho, pelo celular ou pelo computador: carr
 
 **Acesso:** o seu e-mail e a senha que você recebeu de quem fez o site. O painel lembra o acesso por 7 dias neste aparelho.
 
+### Instalar o app Loca Fácil no celular
+
+O painel pode ficar na tela inicial como um aplicativo, com ícone próprio e abrindo em tela cheia. Não precisa de loja de aplicativos e ele se atualiza sozinho.
+
+- **Android (Chrome):** abra o endereço do painel e toque em **Instalar** na faixa verde do topo. Se a faixa não aparecer, toque nos **três pontinhos** do Chrome e em **Instalar app** (ou **Adicionar à tela inicial**).
+- **iPhone (Safari):** abra o endereço do painel no **Safari**, toque em **Compartilhar** (o quadrado com a seta para cima) e depois em **Adicionar à Tela de Início**.
+
+Depois é só abrir o ícone **Loca Fácil**. Sem internet, o app abre e avisa; para entrar e publicar, o celular precisa estar conectado.
+
 ---
 
 ## Carros

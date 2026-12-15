@@ -85,6 +85,7 @@ Os cliques importantes já geram eventos em `window.dataLayer`: `whatsapp_click`
 
 O cliente atualiza carros (preço, fotos, características, ordem, destaque), avisos e dados da empresa em `/painel/`, com e-mail e senha. Guia do cliente: [GUIA-DO-PAINEL.md](GUIA-DO-PAINEL.md). Configuração (uma vez): [CONFIGURAR-PAINEL.md](CONFIGURAR-PAINEL.md).
 
+- **App no celular:** o painel é instalável (PWA) com o nome **Loca Fácil**: `manifest.webmanifest`, ícones em `static/painel/icones/` (gerados de `icone.svg`) e `sw.js`, que guarda só a casca do painel para abrir sem internet e nunca guarda login, dados ou o serviço da Cloudflare. Ao mudar arquivos do painel, não é preciso mexer no `sw.js`: ele busca sempre a versão da rede primeiro.
 - **Tela:** `static/painel/` (HTML, CSS e JS sem dependências). As fotos são reduzidas para no máximo 1600 px e convertidas para WebP no próprio aparelho antes do envio.
 - **Serviço:** `painel-api/worker.js`, um Cloudflare Worker gratuito. Guarda o token do GitHub como segredo, valida o login, assina sessões de 7 dias e grava tudo de uma publicação em **um único commit** (API Git Data). Recusa caminhos fora de `content/{veiculos,avisos,empresa}.json` e `static/img/frota/`, e detecta quando o mesmo arquivo foi alterado por outro lugar.
 - **Sem banco de dados:** os arquivos do repositório continuam sendo a fonte de verdade; o workflow republica o site a cada commit.

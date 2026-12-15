@@ -677,6 +677,51 @@
     atualizarBarra();
   });
 
+  /* ------------------------------------------------------------ app instalável (PWA) */
+  // Guarda a "casca" do painel para abrir mesmo sem internet (ver sw.js).
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register('sw.js').catch(() => { /* sem app offline, o painel segue normal */ });
+  }
+
+  const faixaOffline = $('[data-offline]');
+  const atualizarConexao = () => { faixaOffline.hidden = navigator.onLine; };
+  window.addEventListener('online', atualizarConexao);
+  window.addEventListener('offline', atualizarConexao);
+  atualizarConexao();
+
+  // Convite para instalar: botão no Android/Chrome; instruções no iPhone (o Safari não tem botão).
+  const INSTALAR_FECHADO = 'locafacil-painel-instalar-fechado';
+  const faixaInstalar = $('[data-instalar]');
+  const instalado = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const fechouAntes = () => { try { return Date.now() - Number(localStorage.getItem(INSTALAR_FECHADO) || 0) < 30 * 864e5; } catch (_) { return false; } };
+  let pedidoInstalar = null;
+
+  window.addEventListener('beforeinstallprompt', (ev) => {
+    ev.preventDefault();
+    pedidoInstalar = ev;
+    if (!instalado && !fechouAntes()) faixaInstalar.hidden = false;
+  });
+  window.addEventListener('appinstalled', () => { faixaInstalar.hidden = true; toast('App Loca Fácil instalado.'); });
+
+  const iPhone = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (iPhone && !instalado && !fechouAntes()) {
+    $('[data-instalar-texto]').innerHTML = 'Para instalar o app <strong>Loca Fácil</strong>: toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.';
+    $('[data-instalar-ok]').hidden = true;
+    faixaInstalar.hidden = false;
+  }
+
+  $('[data-instalar-ok]').addEventListener('click', async () => {
+    if (!pedidoInstalar) return;
+    pedidoInstalar.prompt();
+    const { outcome } = await pedidoInstalar.userChoice;
+    pedidoInstalar = null;
+    if (outcome === 'accepted') faixaInstalar.hidden = true;
+  });
+  $('[data-instalar-fechar]').addEventListener('click', () => {
+    faixaInstalar.hidden = true;
+    try { localStorage.setItem(INSTALAR_FECHADO, String(Date.now())); } catch (_) { /* modo privado */ }
+  });
+
   /* ------------------------------------------------------------ início */
   if (sessao.get() && API) carregar();
   else mostrarTela('login');
